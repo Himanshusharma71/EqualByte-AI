@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Untitled</title>
+<style>
+  /* PRACTICE FILE: contains deliberate accessibility defects. See ANSWER-KEY.md after you try. */
+  body { margin: 0; font-family: Verdana, sans-serif; background: #f3efe6; color: #222; font-size: 13px; }
+  .top { background: #1d3b53; padding: 10px 24px; display: flex; align-items: center; gap: 16px; }
+  .logo-text { color: #fff; font-size: 20px; font-weight: bold; }
+  .top a { color: #7f9bb0; text-decoration: none; font-size: 12px; }
+  .wrap { max-width: 760px; margin: 20px auto; padding: 0 16px; }
+  .big-title { font-size: 28px; font-weight: bold; color: #1d3b53; margin: 8px 0; }
+  .sub-title { font-size: 14px; color: #999; margin-bottom: 16px; }
+  .card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.15); margin-bottom: 20px; }
+  .section-head { font-size: 18px; font-weight: bold; margin: 0 0 12px; color: #1d3b53; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .row > * { flex: 1 1 200px; }
+  input, select { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; outline: none; }
+  input::placeholder { color: #b5b5b5; }
+  .star { color: #e36; }
+  .err { color: #e36; font-size: 11px; margin-top: 3px; min-height: 14px; }
+  .invalid { border: 1px solid #e36; }
+  .opt-label { color: #aaa; font-size: 12px; }
+  .stepper { display: flex; align-items: center; gap: 6px; }
+  .stepper input { width: 40px; text-align: center; }
+  .step-btn { width: 20px; height: 20px; background: #eee; text-align: center; line-height: 20px; cursor: pointer; border-radius: 3px; }
+  .btn { display: inline-block; background: #3d8fd1; color: #fff; padding: 10px 22px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+  .btn.alt { background: #ddd; color: #999; margin-left: 8px; }
+  .cb { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .fake-box { width: 16px; height: 16px; border: 1px solid #999; display: inline-block; text-align: center; line-height: 16px; cursor: pointer; font-size: 12px; }
+  input.hidden-cb { display: none; }
+  .tip { position: relative; display: inline-block; background: #1d3b53; color: #fff; width: 16px; height: 16px; border-radius: 50%; text-align: center; font-size: 11px; line-height: 16px; cursor: help; }
+  .tip span { display: none; position: absolute; left: 22px; top: -4px; width: 220px; background: #333; color: #fff; padding: 6px 8px; border-radius: 4px; font-size: 11px; z-index: 5; }
+  .tip:hover span { display: block; }
+  .toast { display: none; background: #2e9e5b; color: #fff; padding: 12px; border-radius: 4px; margin-top: 14px; }
+  .results div.r { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .results .head { font-weight: bold; color: #999; }
+  .foot { text-align: center; font-size: 11px; color: #bbb; padding: 20px; }
+  .foot a { color: #bbb; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect width='36' height='36' rx='6' fill='%23f2b134'/><path d='M8 24h20M11 24l2-10h10l2 10' stroke='%231d3b53' stroke-width='2.5' fill='none'/></svg>" width="36" height="36">
+  <span class="logo-text">RailEasy</span>
+  <a href="#">Home</a>
+  <a href="#">My trips</a>
+  <a href="#">Offers</a>
+  <a href="#">Help</a>
+</div>
+
+<div class="wrap">
+
+  <div class="big-title">Book your train ticket</div>
+  <div class="sub-title">Fill in the details below to reserve your seat</div>
+
+  <div class="card">
+    <h4 class="section-head">Journey details</h4>
+
+    <div class="row">
+      <div>
+        <input type="text" id="from" placeholder="From station *" tabindex="3">
+        <div class="err" id="e-from"></div>
+      </div>
+      <div>
+        <input type="text" id="to" placeholder="To station *" tabindex="2">
+        <div class="err" id="e-to"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <input type="date" id="date">
+        <div class="err" id="e-date"></div>
+      </div>
+      <div>
+        <select id="class">
+          <option>Select class</option>
+          <option>Sleeper</option>
+          <option>AC 3 Tier</option>
+          <option>AC 2 Tier</option>
+          <option>AC First Class</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        Passengers
+        <div class="stepper">
+          <div class="step-btn" onclick="step(-1)">&minus;</div>
+          <input type="text" id="pax" value="1">
+          <div class="step-btn" onclick="step(1)">+</div>
+        </div>
+      </div>
+      <div>
+        Berth preference <span class="tip">?<span>Lower berths are given first to senior citizens and women over 45.</span></span>
+        <div>
+          <input type="radio" name="berth" id="b1"> Lower
+          <input type="radio" name="berth" id="b2"> Middle
+          <input type="radio" name="berth" id="b3"> Upper
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-head" style="font-size:18px">Passenger and contact</div>
+
+    <div class="row">
+      <div>
+        <input type="text" id="name" placeholder="Full name *">
+        <div class="err" id="e-name"></div>
+      </div>
+      <div>
+        <input type="text" id="age" placeholder="Age *">
+        <div class="err" id="e-age"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <input type="text" id="email" placeholder="Email address *">
+        <div class="err" id="e-email"></div>
+      </div>
+      <div>
+        <input type="text" id="phone" placeholder="Mobile number *">
+        <div class="err" id="e-phone"></div>
+      </div>
+    </div>
+
+    <div class="cb">
+      <input type="checkbox" id="cb1" class="hidden-cb">
+      <span class="fake-box" onclick="toggleBox(this)"></span>
+      <span>I am a senior citizen</span>
+    </div>
+    <div class="cb">
+      <input type="checkbox" id="cb2" class="hidden-cb">
+      <span class="fake-box" onclick="toggleBox(this)"></span>
+      <span>I need wheelchair assistance <span class="opt-label">(optional)</span></span>
+    </div>
+    <div class="cb">
+      <input type="checkbox" id="cb3" class="hidden-cb">
+      <span class="fake-box" onclick="toggleBox(this)"></span>
+      <span>I agree to the terms. <a href="#" style="color:#3d8fd1">Click here</a> to read them.</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="btn" onclick="search()">Search trains</div>
+    <div class="btn alt" onclick="resetForm()">Reset</div>
+  </div>
+
+  <div class="toast" id="toast">Your search was successful. Showing available trains below.</div>
+
+  <div class="card results" id="results" style="display:none; margin-top:20px">
+    <div class="section-head">Available trains</div>
+    <div class="r head"><div>Train</div><div>Departs</div><div>Arrives</div><div>Fare</div><div>Seats</div></div>
+    <div class="r"><div>12952 Rajdhani Exp</div><div>16:55</div><div>08:35</div><div>&#8377;2,740</div><div style="color:#2e9e5b">12</div></div>
+    <div class="r"><div>12002 Shatabdi Exp</div><div>06:00</div><div>14:30</div><div>&#8377;1,520</div><div style="color:#e36">0</div></div>
+    <div class="r"><div>12414 Pooja Exp</div><div>22:10</div><div>11:45</div><div>&#8377;980</div><div style="color:#e8a317">3</div></div>
+  </div>
+
+</div>
+
+<div class="foot">
+  &copy; 2026 RailEasy. <a href="#">Read more</a> &middot; <a href="#">Click here</a> for support
+</div>
+
+<script>
+  function step(n) {
+    var p = document.getElementById('pax');
+    var v = parseInt(p.value) + n;
+    if (v >= 1 && v <= 6) p.value = v;
+  }
+  function toggleBox(el) {
+    var cb = el.previousElementSibling;
+    cb.checked = !cb.checked;
+    el.textContent = cb.checked ? '\u2713' : '';
+  }
+  function setErr(id, msg) {
+    document.getElementById('e-' + id).textContent = msg;
+    var f = document.getElementById(id);
+    if (msg) f.classList.add('invalid'); else f.classList.remove('invalid');
+  }
+  function search() {
+    var ok = true;
+    var checks = [
+      ['from', 'Required'], ['to', 'Required'], ['date', 'Pick a date'],
+      ['name', 'Required'], ['age', 'Invalid'], ['email', 'Invalid'], ['phone', 'Invalid']
+    ];
+    checks.forEach(function (c) {
+      var v = document.getElementById(c[0]).value.trim();
+      if (!v) { setErr(c[0], c[1]); ok = false; } else setErr(c[0], '');
+    });
+    var em = document.getElementById('email').value;
+    if (em && em.indexOf('@') < 0) { setErr('email', 'Invalid'); ok = false; }
+    document.getElementById('toast').style.display = ok ? 'block' : 'none';
+    document.getElementById('results').style.display = ok ? 'block' : 'none';
+  }
+  function resetForm() {
+    document.querySelectorAll('input[type=text], input[type=date]').forEach(function (i) { i.value = ''; i.classList.remove('invalid'); });
+    document.getElementById('pax').value = 1;
+    document.querySelectorAll('.err').forEach(function (e) { e.textContent = ''; });
+    document.getElementById('toast').style.display = 'none';
+    document.getElementById('results').style.display = 'none';
+  }
+</script>
+</body>
+</html>
